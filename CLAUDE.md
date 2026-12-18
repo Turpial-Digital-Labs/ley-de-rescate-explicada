@@ -22,7 +22,22 @@ Plataforma pública y **neutral** que explica, artículo por artículo y en leng
 8. **Votos.** Un voto individual solo se registra desde un documento oficial. Nunca se infiere. Mientras no exista, se muestra el total oficial con la etiqueta "voto nominal pendiente de publicación oficial".
 9. **Pictogramas neutros.** Sin logos de partidos, sin rostros de personas reales, sin colores de partidos para codificar posiciones; a favor/en contra/abstención con paleta neutra **y** forma o texto.
 
+## Fuentes (reglas operativas — detalle en ADR-0004, ADR-0006 y ADR-0009)
+
+- **Jerarquía de `tipo_fuente`** (campo obligatorio, sin valor por defecto): `documento_oficial` (texto, Gaceta, acta) > `derecho_peticion` > `transmision_oficial` (con marca de tiempo y doble captura) > `comunicado_oficial` > `tercero` > `prensa`. `oficial` se deriva de este campo; nunca se escribe a mano.
+- **"Gana la fuente oficial"** significa: gana la de mayor jerarquía. Si dos fuentes de nivel distinto al acta no coinciden (p. ej. comunicado 58–38 vs. prensa 58–32), se muestran ambas con su tipo y la cifra queda "en revisión" hasta el acta. Nunca se esconde una diferencia.
+- **Referencia de terceros (duvaliertributaria.pages.dev)**, decisión del autor: `tipo_fuente: tercero`; texto "según el seguimiento de duvaliertributaria.pages.dev" una vez por sección; solo se muestra cuando no hay estado propio o en la vista de contraste; ≤ 1 petición por minuto; sus explicaciones no se copian (ver ADR-0009). Cualquier otro seguimiento de terceros que cumpla los mismos requisitos recibe el mismo trato.
+- **Licencias de terceros:** los datos ajenos viven en `data/terceros/<fuente>/` con su licencia (p. ej. datos.gov.co `5pt5-nxdp` es CC BY-SA 4.0) y la API expone `licencia` por fuente. No se relicencian.
+- **Modelo para normalizar:** Ollama local por defecto; Claude por API como alternativa; solo donde las reglas no alcanzan, con salida validada por esquema y caché.
+- **Croma** (API comercial de Gacetas) no se usa hasta que el autor apruebe costo y términos.
+- **Rectificación:** toda persona nombrada puede pedir corrección de un dato sobre sí misma (RF-23); respuesta en ≤ 5 días hábiles.
+- **Evidencia:** toda salida citada como evidencia se archiva en crudo en `docs/gates/evidencia/F<n>/` con fecha.
+- Cifras del prompt maestro: ver [`docs/PROMPT-ERRATAS.md`](docs/PROMPT-ERRATAS.md) — prevalece sobre `PROMPT-MAESTRO.md` §1.
+
 ## Protocolo de cada fase (F0…F9)
+
+Los gates pueden ser por fase o por **hito** de alcance reducido (ADR-0010: "F2-mínimo"), sin rebajar umbrales. Un ADR queda "propuesto" hasta tener objeción del contradictor y respuesta.
+
 
 1. `analista-requerimientos` descompone la fase en RF/RNF con criterios de aceptación verificables.
 2. `contradictor` objeta el plan; las decisiones no triviales se registran en `docs/adr/NNNN-titulo.md` con su objeción y respuesta.

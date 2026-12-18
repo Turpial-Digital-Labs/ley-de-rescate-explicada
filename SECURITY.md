@@ -6,7 +6,7 @@ No abra un issue público. Use el reporte privado de GitHub:
 <https://github.com/Turpial-Digital-Labs/ley-de-rescate-explicada/security/advisories/new>
 
 Incluya: descripción, pasos para reproducir, impacto y, si puede, una propuesta de corrección.
-Respondemos el recibo en un plazo de 5 días hábiles.
+Responsable: el mantenedor de turno de Turpial Digital Labs SAS (rol, no persona). Confirmamos el recibo en un plazo de 5 días hábiles, incluidos los periodos de vacaciones.
 
 ## Alcance
 

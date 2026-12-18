@@ -1,0 +1,41 @@
+name: Dato de un congresista (rectificación)
+description: Un voto, partido, impedimento, posición atribuida u otro dato sobre una persona nombrada está mal. Prioridad alta.
+title: "[Rectificación] "
+labels: ["rectificacion", "prioridad-alta"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Este canal tiene prioridad: respondemos en un máximo de 5 días hábiles. Si usted es la persona nombrada o la representa, indíquelo.
+        Si prefiere no usar GitHub, escriba al correo de rectificaciones publicado en la página de Metodología.
+  - type: input
+    id: persona
+    attributes:
+      label: Persona nombrada
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: ¿Qué dato?
+      options: [Voto, Partido o movimiento, Impedimento o excusa, Posición atribuida, Otro]
+    validations:
+      required: true
+  - type: textarea
+    id: dice
+    attributes:
+      label: ¿Qué dice el sitio y dónde?
+    validations:
+      required: true
+  - type: textarea
+    id: correcto
+    attributes:
+      label: ¿Cuál es el dato correcto y cuál es su fuente oficial?
+      description: Acta, Gaceta, registro de votación u otro documento oficial, con página si es posible.
+    validations:
+      required: true
+  - type: dropdown
+    id: relacion
+    attributes:
+      label: Su relación con la persona nombrada
+      options: [Soy la persona nombrada, La represento, Ninguna]

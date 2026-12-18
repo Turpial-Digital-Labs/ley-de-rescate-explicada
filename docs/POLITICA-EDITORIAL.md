@@ -10,6 +10,15 @@
 - Las posiciones se **atribuyen** con cita ("según el comunicado de la bancada X del 10-dic-2026…"); nunca se presumen por afinidad política.
 - Mismo tratamiento para todas las bancadas: mismo formato, mismos colores neutros, mismo nivel de detalle.
 
+## Fuentes de terceros
+
+- Cualquier seguimiento de terceros, de cualquier orientación, que ofrezca datos públicos por artículo con acceso estable recibe **el mismo trato**: atribución por sección, contraste con lo oficial y diferencias visibles.
+- No se reproducen marcas, logos, colores ni textos explicativos de terceros. Se enlazan.
+
+## Rectificación
+
+Toda persona nombrada (voto, partido, impedimento, posición atribuida) puede pedir la corrección de un dato sobre sí misma con la plantilla "Dato de un congresista" o por correo. Se responde en ≤ 5 días hábiles y, si procede, la corrección queda en la página "Correcciones".
+
 ## Lenguaje claro
 
 - Capa 1: máximo 25 palabras. Capa 2: legibilidad "bastante fácil" o mejor.

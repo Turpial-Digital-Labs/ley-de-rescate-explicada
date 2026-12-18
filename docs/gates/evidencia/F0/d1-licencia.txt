@@ -1,0 +1,6 @@
+# datos.gov.co 5pt5-nxdp metadatos (https://www.datos.gov.co/api/views/5pt5-nxdp.json)
+# 2026-12-17 22:02:46 -05:00
+name: REPRESENTANTES PERIODO 2026 - 2027
+license: Creative Commons Attribution | Share Alike 4.0 International | licenseId: CC_40_BY_SA
+rowsUpdatedAt: 2026-11-11T21:14:28.0000000Z
+attribution: Cámara de Representantes, Bogotá D.C.

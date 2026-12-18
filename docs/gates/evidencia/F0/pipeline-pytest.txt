@@ -1,0 +1,31 @@
+# pytest -v (pipeline del autor, sin modificar)
+# 2026-12-17 22:02:46 -05:00
+# Python 3.14.7
+============================= test session starts =============================
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\evesga\AppData\Local\ley-rescate\venv\Scripts\python.exe
+rootdir: C:\Users\evesga\OneDrive\Documents\GitHub\veedueriapp_reforma\pipeline
+configfile: pyproject.toml
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 17 items
+
+tests/test_extract.py::test_separa_texto_propuesto_y_omite_citas PASSED  [  5%]
+tests/test_extract.py::test_reporta_cuando_no_cuadra_el_conteo PASSED    [ 11%]
+tests/test_extract.py::test_menciones_al_inicio_de_linea_no_son_encabezados PASSED [ 17%]
+tests/test_extract.py::test_pdf_quita_encabezados_y_ubica_paginas PASSED [ 23%]
+tests/test_extract.py::test_detecta_pdf_escaneado PASSED                 [ 29%]
+tests/test_http.py::test_user_agent_cache_y_304 PASSED                   [ 35%]
+tests/test_http.py::test_reintenta_y_sirve_ultimo_dato_si_cae PASSED     [ 41%]
+tests/test_normalize.py::test_alineacion_detecta_eliminado_y_nuevo PASSED [ 47%]
+tests/test_normalize.py::test_clasificacion_valida_y_cache PASSED        [ 52%]
+tests/test_normalize.py::test_perfil_inventado_se_rechaza PASSED         [ 58%]
+tests/test_normalize.py::test_perfil_sin_justificacion_no_se_publica PASSED [ 64%]
+tests/test_sources.py::test_clasificacion_documentos_camara PASSED       [ 70%]
+tests/test_sources.py::test_metadatos_inferidos PASSED                   [ 76%]
+tests/test_sources.py::test_referencia_mapeo_real PASSED                 [ 82%]
+tests/test_sources.py::test_contraste_detecta_diferencias PASSED         [ 88%]
+tests/test_sources.py::test_representantes_columnas_corridas_reales PASSED [ 94%]
+tests/test_sources.py::test_gaceta_enlace_y_semilla PASSED               [100%]
+
+============================= 17 passed in 0.37s ==============================
+

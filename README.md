@@ -31,7 +31,8 @@ Lea [CONTRIBUTING.md](CONTRIBUTING.md). Si encuentra un error de contenido, abra
 ## Licencias
 
 - Código: [MIT](LICENSE).
-- Contenido y datos (`data/`, textos explicativos, infografías): [CC BY 4.0](LICENSE-CONTENT).
+- Contenido y datos propios (`data/`, textos explicativos, infografías): [CC BY 4.0](LICENSE-CONTENT).
+- **Excepción:** los datos de terceros en `data/terceros/` conservan su licencia original, indicada en cada carpeta. Por ejemplo, el directorio de representantes de datos.gov.co (`5pt5-nxdp`) es CC BY-SA 4.0. No se relicencian.
 - Los textos oficiales del proyecto de ley son documentos públicos del Congreso de la República de Colombia.
 
 ## Autoría

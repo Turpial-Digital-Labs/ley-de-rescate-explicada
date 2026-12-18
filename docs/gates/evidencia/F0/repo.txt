@@ -1,0 +1,6 @@
+# gh repo view + private-vulnerability-reporting
+# 2026-12-17 22:02:46 -05:00
+{"licenseInfo":{"key":"mit","name":"MIT License","nickname":""},"owner":{"id":"O_kgDODSFkAQ","login":"Turpial-Digital-Labs"},"url":"https://github.com/Turpial-Digital-Labs/ley-de-rescate-explicada","visibility":"PUBLIC"}
+
+{"enabled":true}
+

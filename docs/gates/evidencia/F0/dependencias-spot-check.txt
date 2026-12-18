@@ -1,0 +1,48 @@
+# Comprobaciones puntuales del inventario
+# 2026-12-17 22:02:46 -05:00
+astro => {
+  "version": "7.5.2",
+  "time.modified": "2026-12-15T18:52:29.045Z",
+  "license": "MIT"
+}
+
+zod => {
+  "version": "4.6.7",
+  "time.modified": "2026-12-12T03:21:12.710Z",
+  "license": "MIT"
+}
+
+pagefind => {
+  "version": "1.6.0",
+  "time.modified": "2026-11-01T11:26:36.470Z",
+  "license": "MIT"
+}
+
+diff => {
+  "version": "9.0.0",
+  "time.modified": "2026-04-13T12:39:24.607Z",
+  "license": "BSD-3-Clause"
+}
+
+@modelcontextprotocol/server => {
+  "version": "2.6.0",
+  "time.modified": "2026-12-17T18:55:57.008Z",
+  "license": "Apache-2.0"
+}
+
+@anthropic-ai/sdk => {
+  "version": "1.22.0",
+  "time.modified": "2026-12-16T17:11:03.573Z",
+  "license": "Apache-2.0"
+}
+
+ajv-cli => {
+  "version": "5.0.0",
+  "time.modified": "2023-04-28T02:15:19.206Z",
+  "license": "MIT"
+}
+
+google/diff-match-patch archived => true
+pymupdf/PyMuPDF license => AGPL-3.0
+docling-project/docling license => MIT
+Mintplex-Labs/anything-llm license => MIT

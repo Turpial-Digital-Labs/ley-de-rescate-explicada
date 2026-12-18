@@ -31,7 +31,7 @@ foreach ($f in 'docs/requerimientos/RF.md','docs/requerimientos/RNF.md') {
 }
 $rf = (Select-String -Path docs/requerimientos/RF.md -Pattern '^\| RF-\d\d ' ).Count
 $rnf = (Select-String -Path docs/requerimientos/RNF.md -Pattern '^\| RNF-\d\d ' ).Count
-Revisar 'RF-F0-04' (($rf -eq 22) -and ($rnf -eq 14)) "RF-01..22 ($rf) y RNF-01..14 ($rnf)"
+Revisar 'RF-F0-04' (($rf -ge 22) -and ($rnf -ge 14)) "RF-01..22+ ($rf) y RNF-01..14+ ($rnf)"
 Revisar 'RF-F0-04' (Test-Path docs/requerimientos/matriz-trazabilidad.md) 'matriz de trazabilidad'
 
 # RF-F0-05 hechos
@@ -49,7 +49,10 @@ Revisar 'RF-F0-07' ($adrs.Count -ge 5) "$($adrs.Count) ADR (mínimo 5)"
 foreach ($a in $adrs) {
   $t = Get-Content $a.FullName -Raw
   Revisar 'RF-F0-07' (($t -match '## Objeción del contradictor\s*\n\s*\S') -and ($t -match '## Respuesta\s*\n\s*\S')) "$($a.Name) con objeción y respuesta"
+  Revisar 'RF-F0-07' ($t -notmatch '(?i)decisi[oó]n reabierta') "$($a.Name) sin 'decisión reabierta'"
 }
+$evid = @(Get-ChildItem docs/gates/evidencia/F0 -File -ErrorAction SilentlyContinue)
+Revisar 'RF-F0-11' ($evid.Count -ge 5) "evidencia ejecutada archivada en docs/gates/evidencia/F0 ($($evid.Count) archivos)"
 
 # RF-F0-08 plan
 Revisar 'RF-F0-08' (Test-Path docs/plan/F1-F2.md) 'plan F1-F2'
