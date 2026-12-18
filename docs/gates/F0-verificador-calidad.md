@@ -18,7 +18,7 @@
 
 ## Decisión
 
-**RECHAZADO.** Ningún estado medido cumple todos los umbrales a la vez:
+**RECHAZADO sobre `f1ec0c1`** (reemplazada: ver [Re-medición sobre df87c00](#re-medición-sobre-df87c00), **APROBADO**). Ningún estado medido cumple todos los umbrales a la vez:
 
 - en HEAD `f1ec0c1` hay 3 enlaces internos rotos;
 - en el árbol de trabajo, donde esos enlaces ya están resueltos, `check-f0.ps1` da 1 falla porque hay cambios sin commit.
@@ -90,3 +90,29 @@ Omitidas (6): 2 de `duvaliertributaria.pages.dev` y 2 de `apicongresovisible`, p
 ## Corrección aplicada en esta verificación
 
 - `README.md:29`: el enlace relativo `../../issues/new/choose` pasa a la URL absoluta del selector de issues. Es el único cambio que hice a archivos versionados. Los demás cambios del árbol de trabajo son de otros agentes.
+
+## Re-medición sobre df87c00
+
+- **Fecha:** 2026-12-17, 22:19 (-05:00)
+- **Commit medido:** `df87c0090fb9be6fd6bfbf6e6e13a37b9a09d8ac`, con el árbol de trabajo limpio (`git status --short` vacío en el encabezado de cada evidencia).
+- **Alcance:** check-f0, enlaces internos, markdownlint (solo errores reales) y YAML. Los enlaces externos y el estado del repo conservan la medición anterior porque no dependen de este commit.
+
+| Criterio | Umbral | Valor medido en `df87c00` | Estado | Evidencia |
+|---|---|---|---|---|
+| `scripts/check-f0.ps1` | 0 fallas | 0 fallas (56 `[OK]`, incluida `GATE - árbol de trabajo = HEAD`), exit 0 | ✅ | [`verificador-check-f0-df87c00.txt`](evidencia/F0/verificador-check-f0-df87c00.txt) |
+| Enlaces internos relativos (45 `.md` versionados) | 0 rotos | 0 rotos de 95 | ✅ | [`verificador-enlaces-internos-df87c00.txt`](evidencia/F0/verificador-enlaces-internos-df87c00.txt) |
+| Markdown, errores reales (markdownlint-cli2 0.24.2, sin MD013) | 0 | 0 (MD051, MD024, MD055, MD056, MD042, MD011 y MD039 en cero); 1035 hallazgos de estilo, 842 de ellos MD060 | ✅ | [`verificador-markdownlint-df87c00.txt`](evidencia/F0/verificador-markdownlint-df87c00.txt) |
+| YAML de `.github/ISSUE_TEMPLATE/*.yml` | 6/6 válidos | 6/6 válidos, 0 fallas | ✅ | [`verificador-yaml-df87c00.txt`](evidencia/F0/verificador-yaml-df87c00.txt) |
+| Repositorio público con licencia MIT | `PUBLIC` y `mit` | sin cambios: `PUBLIC`, `mit` (medición anterior) | ✅ | [`verificador-gh-repo.txt`](evidencia/F0/verificador-gh-repo.txt) |
+| Enlaces externos (no reprueba) | Se reportan | sin cambios: 114 con 200, 1 con 404, 2 con error, 6 omitidas | informativo | [`verificador-enlaces-externos.txt`](evidencia/F0/verificador-enlaces-externos.txt) |
+
+Nota de método: en el primer intento, `check-f0.ps1` dio 1 falla (`GATE`, "1 cambios sin commit"). La redirección del shell había creado el archivo de evidencia dentro de `docs/` antes de que el script corriera, y el script lo contó como cambio. Lo repetí escribiendo la salida fuera del repo y copiándola después: 0 fallas. Ambos resultados quedan en el archivo de evidencia. Recomendación para F1: que el script ignore `docs/gates/evidencia/` o que su salida se guarde fuera del árbol.
+
+Sin corregir (no modifiqué ningún archivo fuera de `docs/gates/`):
+
+- `.claude/agents/analista-requerimientos.md:11` sigue con `F<n>` sin comillas invertidas (MD033; GitHub muestra solo "F"). Es de estilo y no reprueba.
+- Siguen pendientes los 4 enlaces externos de la sección de enlaces externos (issue según RNF-10).
+
+### Decisión sobre df87c00
+
+**APROBADO.** Los cinco criterios que reprueban F0 cumplen el umbral sobre `df87c00`.

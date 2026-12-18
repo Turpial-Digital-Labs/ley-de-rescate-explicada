@@ -1,0 +1,66 @@
+# 2026-12-17T22:19:53-05:00 commit df87c0090fb9be6fd6bfbf6e6e13a37b9a09d8ac; git status --short: []
+# salida escrita fuera del repo y copiada despues (el intento 1 conto su propio archivo de salida como cambio sin commit)
+$ pwsh -NoProfile -File scripts/check-f0.ps1
+[OK  ] RF-F0-01 - LICENSE es MIT
+[OK  ] RF-F0-01 - LICENSE-CONTENT es CC BY 4.0
+[OK  ] RF-F0-02 - CLAUDE.md con protocolo
+[OK  ] RF-F0-03 - agente analista-requerimientos con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente contradictor con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente revisor-codigo con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente verificador-calidad con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente auditor-contenido con frontmatter name/description/tools
+[OK  ] RF-F0-04 - docs/requerimientos/RF.md : 36 requisitos, 0 con columnas faltantes
+[OK  ] RF-F0-04 - docs/requerimientos/RNF.md : 16 requisitos, 0 con columnas faltantes
+[OK  ] RF-F0-04 - RF-01..22+ (24) y RNF-01..14+ (16)
+[OK  ] RF-F0-04 - matriz de trazabilidad
+[OK  ] RF-F0-05 - verificaci¢n de hechos de partida
+[OK  ] RF-F0-05 - inventario de fuentes de votaciones
+[OK  ] RF-F0-06 - 2 archivos de inventario
+[OK  ] RF-F0-06 - inventario-datos-ia-hosting.md tiene fecha de consulta
+[OK  ] RF-F0-06 - inventario-sitio-y-calidad.md tiene fecha de consulta
+[OK  ] RF-F0-07 - 10 ADR (m¡nimo 5)
+[OK  ] RF-F0-07 - 0001-stack-del-sitio.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0001-stack-del-sitio.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0002-hosting.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0002-hosting.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0003-ingesta.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0003-ingesta.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0004-estrategia-de-votaciones.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0004-estrategia-de-votaciones.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0005-modelo-local.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0005-modelo-local.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0006-esquemas-y-validacion-de-datos.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0006-esquemas-y-validacion-de-datos.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0007-proveedor-ia-intercambiable.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0007-proveedor-ia-intercambiable.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0008-chat-rag-docker.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0008-chat-rag-docker.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0009-fuentes-de-datos.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0009-fuentes-de-datos.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-07 - 0010-hito-f2-minimo.md con objeci¢n y respuesta
+[OK  ] RF-F0-07 - 0010-hito-f2-minimo.md sin 'decisi¢n reabierta'
+[OK  ] RF-F0-11 - evidencia ejecutada archivada en docs/gates/evidencia/F0 (18 archivos)
+[OK  ] RF-F0-08 - plan F1-F2
+[OK  ] RF-F0-09 - README.md
+[OK  ] RF-F0-09 - CONTRIBUTING.md
+[OK  ] RF-F0-09 - CODE_OF_CONDUCT.md
+[OK  ] RF-F0-09 - SECURITY.md
+[OK  ] RF-F0-09 - CHANGELOG.md
+[OK  ] RF-F0-09 - docs/AVISO-LEGAL.md
+[OK  ] RF-F0-09 - docs/METODOLOGIA.md
+[OK  ] RF-F0-09 - docs/POLITICA-EDITORIAL.md
+[OK  ] RF-F0-09 - plantilla error-contenido
+[OK  ] RF-F0-09 - plantilla dato-desactualizado
+[OK  ] RF-F0-09 - plantilla accesibilidad
+[OK  ] RF-F0-09 - plantilla bug
+[OK  ] RF-15 - plantilla de error con articulo/version/capa (3 de 3)
+[OK  ] RF-23 - plantilla dato-congresista (rectificaci¢n)
+[OK  ] GATE -  rbol de trabajo = HEAD en archivos evaluados (0 cambios sin commit)
+[OK  ] RF-F0-10 - sin c¢digo de producto
+
+Resultado: 0 falla(s)
+exit=0
+
+# intento 1 (descartado: contaba su propio archivo de salida):
+[FALLA] GATE -  rbol de trabajo = HEAD en archivos evaluados (1 cambios sin commit)
+Resultado: 1 falla(s)
