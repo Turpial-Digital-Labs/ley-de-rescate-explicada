@@ -1,0 +1,57 @@
+# Requerimientos funcionales (RF)
+
+> Mantenido por `analista-requerimientos`. Versión F0 — 2026-12-17. Base: `docs/PROMPT-MAESTRO.md` §4, refinado para que cada criterio sea medible por una prueba automatizada.
+> Convención de pruebas: `*.test.ts` (unitarias, Vitest o equivalente según ADR-0001), `e2e/*.spec.ts` (E2E), `scripts/check-*.ts` (verificaciones de datos en CI). Las rutas son las previstas; se confirman al implementar.
+
+## Definiciones comunes
+
+- **Versión del texto** (`version_id`): `radicado`, `primer-debate`, `ponencia-2d-camara`, `plenaria-camara`, `ponencia-2d-senado`, `plenaria-senado`, `conciliado`, `ley`. La lista final se fija en F1 según los documentos que existan (ADR-0004/ingesta).
+- **Pieza publicada**: contenido IA con `auditoria.estado = aprobado`. Si no, la ficha muestra "explicación en preparación".
+- **Móvil de referencia**: viewport 360×640, perfil de Lighthouse "móvil" con red 4G lenta y CPU ×4.
+
+## Contenido por artículo
+
+| ID | Enunciado | Criterio de aceptación (verificable) | Medición / prueba prevista | Fase |
+|---|---|---|---|---|
+| RF-01 | Ficha por artículo con 4 capas: (1) frase + imagen, (2) explicación con ejemplo y a quién afecta, (3) detalle técnico, (4) texto oficial | 100 % de los artículos de la versión vigente tienen página propia con capa 4 y capa 1; capas 2–3 publicadas **o** etiqueta "explicación en preparación". La capa 4 muestra la versión, la Gaceta y el enlace al PDF | `scripts/check-cobertura-articulos.ts` (cuenta artículos en `data/` vs páginas generadas; falla si falta una); `e2e/ficha.spec.ts` sobre 3 artículos muestra | F1 (capa 4), F2 (página), F3 (capas 1–3) |
+| RF-02 | Todas las versiones del texto, con selector | Cada versión existente en `data/versiones/` aparece en el selector de las fichas donde el artículo existe; cada versión muestra fuente (Gaceta n.º, fecha, URL, hash del PDF) | Validación de esquema de `versiones/*` (campos obligatorios); `e2e/selector-version.spec.ts` | F1, F2 |
+| RF-03 | Comparador de versiones con diff resaltado + explicación sencilla de qué cambió y quién lo propuso si consta | Para cada par de versiones consecutivas donde el artículo cambió: diff a nivel de palabra, legible a 360 px sin desplazamiento horizontal; explicación con al menos una cita; "quién lo propuso" solo si hay fuente, si no se omite | `diff.test.ts` (casos: sin cambio, agregado, eliminado, reescrito, renumerado); `e2e/comparador.spec.ts` (sin overflow-x a 360 px) | F2 (diff), F3 (explicación) |
+| RF-04 | Estado por artículo y por corporación | Estados posibles: `pendiente`, `aprobado`, `aprobado-con-modificaciones`, `eliminado`, `nuevo`, `conciliado`. Cada estado ≠ `pendiente` tiene fuente. Filtro por estado devuelve exactamente los artículos con ese estado | Esquema (enum + fuente obligatoria); `filtros.test.ts` | F1, F2 |
+| RF-05 | Filtros combinables: perfil, tema, tipo de impacto, estado, corporación | Combinación AND entre filtros, OR dentro de un filtro; el estado de los filtros se refleja en la URL (query string) y al abrir esa URL se reproduce el mismo resultado; funciona con teclado | `filtros.test.ts` (tabla de combinaciones); `e2e/filtros.spec.ts` (abrir URL compartida → mismo conteo) | F2 (tema, estado, corporación), F3 (perfil, impacto) |
+| RF-06 | Buscador de texto completo sin servidor | Encuentra un artículo por número, por palabra de su texto oficial y por tema; resultados en < 200 ms (mediana de 10 consultas) en móvil de referencia con el índice completo; funciona sin conexión a terceros | `e2e/buscador.spec.ts` con throttling de CPU ×4, mide tiempo de respuesta | F2 |
+| RF-07 | "¿Cómo me afecta?": selección de perfiles de lista cerrada + perfil libre mapeado | Lista cerrada en `data/perfiles.yaml` (esquema validado). Perfil libre en web: mapeo por sinónimos/palabras clave; si no hay coincidencia, mensaje explícito "No encontramos un perfil equivalente" y **cero** artículos inventados. En MCP/Docker el modelo propone el mapeo con confianza y solo devuelve perfiles existentes | `mapeo-perfiles.test.ts` (sinónimos, tildes, mayúsculas, sin coincidencia, entradas maliciosas); prueba de propiedad: la salida ⊆ perfiles existentes | F3 (web), F6 (MCP), F7 (Docker) |
+| RF-08 | Simuladores de impacto con números del propio texto | Cada simulador declara el artículo y párrafo de donde sale cada parámetro (UVT, tarifas, topes); casos de prueba tomados del texto; aviso "no es una liquidación tributaria" visible | `simuladores/*.test.ts` (cobertura ≥ 90 %, casos del texto, bordes en cada umbral de UVT) | F5 |
+| RF-09 | Línea de tiempo del trámite con hitos, plazos y por qué hay prisa | Cada hito de `data/tramite/hitos.yaml` tiene fecha, fuente y fecha de consulta; la portada muestra siempre el "próximo paso" (primer hito futuro) y su explicación; incluye anualidad (art. 338), fin de sesiones, extraordinarias, conciliación, sanción, control constitucional | Esquema; `hitos.test.ts` (cálculo del próximo paso para varias fechas); `e2e/portada.spec.ts` | F1 (datos), F2 (vista) |
+| RF-10 | Votaciones por votación, por congresista y por bancada | Cada votación tiene totales oficiales y fuente. `nominal` es `null` o lista completa desde documento oficial (con página). Si es `null`, la interfaz muestra "voto nominal pendiente de publicación oficial" y **ninguna** vista de congresista muestra un voto para esa votación. Cohesión de bancada solo se calcula con nominales | Esquema; `votaciones.test.ts` (nunca deriva voto individual de totales; suma de nominales = totales); `e2e/votaciones.spec.ts` | F4 |
+| RF-11 | Directorio de congresistas (Senado y Cámara) | Cada congresista con corporación, partido, circunscripción, comisión y fuente oficial; IDs estables | Esquema + `scripts/check-congresistas.ts` (sin duplicados, partido ∈ lista de partidos) | F1 (datos), F4 (vista) |
+| RF-12 | Posiciones de bancada atribuidas con cita | Toda posición tiene cita textual, URL y fecha; sin cita no se publica; mismo formato para todas las bancadas | Esquema (cita obligatoria); `scripts/check-posiciones.ts` | F4 |
+| RF-13 | Glosario ciudadano con analogías | Términos en `data/glosario.yaml`; la primera aparición de cada término en una ficha enlaza a su definición (solo la primera) | `glosario.test.ts` (enlaza primera aparición, ignora apariciones dentro de otras palabras) | F2 (glosario), F3 (enlazado automático) |
+| RF-14 | Infografías SVG generadas con código, con texto alternativo | Cada SVG tiene `<title>`, `<desc>` y `alt` no vacío derivado de los datos; legible a 360 px (texto ≥ 12 px efectivos); sin logos, rostros ni colores de partido | `svg.test.ts` (snapshot + presencia de title/desc); axe sobre páginas con infografías | F3 |
+| RF-15 | Reportar error: issue de GitHub prellenado | Botón en cada ficha abre `issues/new?template=error-contenido.yml` con artículo, versión y capa prellenados (parámetros URL) | `reportar-error.test.ts` (construcción de URL, escape); plantilla existe en `.github/ISSUE_TEMPLATE/` | F0 (plantilla), F2 (botón) |
+| RF-16 | Página "Metodología y política editorial" | Página publicada, enlazada desde el pie de todas las páginas; describe fuentes, uso de IA, guardias, correcciones y responsable | `e2e/pie.spec.ts` (enlace presente en todas las plantillas) | F0 (borrador), F2 (página) |
+
+## Datos, integración y operación
+
+| ID | Enunciado | Criterio de aceptación | Medición / prueba prevista | Fase |
+|---|---|---|---|---|
+| RF-17 | API estática JSON versionada bajo `/api/` | Endpoints `/api/v1/{articulos,articulos/<n>,versiones,hitos,votaciones,congresistas,perfiles,glosario}.json`; esquema JSON publicado en `/api/v1/schema/`; cada respuesta valida en CI | `scripts/check-api.ts` (valida cada JSON generado contra su esquema) | F6 (F2 publica un subconjunto) |
+| RF-18 | Servidor MCP con las herramientas de §9 | Las 9 herramientas existen, tienen esquema de entrada, devuelven siempre fuente oficial y etiqueta de IA cuando aplica; transportes stdio y Streamable HTTP | `packages/mcp/**/*.test.ts`: una prueba por herramienta + prueba de contrato con el cliente oficial del SDK | F6 |
+| RF-19 | Paquete Docker: web + MCP + modelo local + chat RAG | `docker compose up` desde cero levanta los servicios sanos (healthchecks) en una máquina con 8 GB de RAM y sin GPU; el chat responde una pregunta de prueba citando artículo, versión y fuente, y responde "no está en los datos" ante una pregunta fuera de alcance | `docker/smoke-test.sh` en CI (perfil liviano) + medición manual documentada en 8 GB | F7 |
+| RF-20 | Pipeline programado de actualización | Ejecución programada que detecta nuevas versiones/votaciones/hitos, regenera datos y contenido y abre un PR con el diff de datos y el reporte del auditor; no hace nada si no hay cambios | Prueba con fixtures (fuente simulada con y sin cambios); el PR generado incluye el reporte | F3 (contenido), F4 (votos) |
+| RF-21 | Modo archivo post-sanción | Un único interruptor (`data/proyecto.yaml: modo: archivo`) muestra el banner "proceso finalizado", desactiva el pipeline programado y conserva todo el contenido | `modo-archivo.test.ts` + verificación de que el workflow programado sale sin cambios con el interruptor activo | F9 |
+| RF-22 | Compartir: URL propia, tarjeta Open Graph y texto para WhatsApp | Cada ficha tiene URL estable, `og:image` PNG 1200×630 generado en build, `og:title`/`og:description`, y un botón que abre `https://wa.me/?text=` con texto corto (sin rastreadores) | `og.test.ts` (dimensiones, peso ≤ 150 KB); `e2e/compartir.spec.ts`; verificación manual en WhatsApp registrada con captura | F2 (URL, texto), F3 (imagen) |
+
+## Requisitos propios de la Fase 0
+
+| ID | Enunciado | Criterio de aceptación | Medición | Fase |
+|---|---|---|---|---|
+| RF-F0-01 | Repositorio público con licencias | Repo público en `Turpial-Digital-Labs`; `LICENSE` (MIT) detectado por GitHub; `LICENSE-CONTENT` con el texto oficial de CC BY 4.0 | `gh repo view --json visibility,licenseInfo` | F0 |
+| RF-F0-02 | `CLAUDE.md` con principios y protocolo | Contiene los principios de §2, el protocolo de fase y las decisiones reservadas al autor | Revisión del contradictor | F0 |
+| RF-F0-03 | Cinco subagentes | Existen los 5 archivos en `.claude/agents/` con frontmatter `name`, `description`, `tools` | `scripts/check-f0.ps1` | F0 |
+| RF-F0-04 | Requisitos refinados | Cada RF/RNF tiene ID, enunciado, criterio, medición y fase | `scripts/check-f0.ps1` (cuenta columnas) + analista | F0 |
+| RF-F0-05 | Hechos de partida re-verificados | Cada fila de §1 tiene valor encontrado, URL, fecha y estado | `docs/verificacion/F0-hechos-de-partida.md` | F0 |
+| RF-F0-06 | Inventario de dependencias verificado | Cada componente con 3 alternativas, datos consultados (estrellas, release, licencia) y fecha de consulta | `docs/dependencias/` + contradictor | F0 |
+| RF-F0-07 | ADRs con objeción y respuesta | ADR de stack, hosting, ingesta, votaciones y modelo local (mínimo), cada uno con "Objeción del contradictor" y "Respuesta" | `scripts/check-f0.ps1` | F0 |
+| RF-F0-08 | Plan F1–F2 con estimado | `docs/plan/F1-F2.md` con tareas, dependencias, riesgos y estimado | Revisión del analista | F0 |
+| RF-F0-09 | Documentación de comunidad | README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG, AVISO-LEGAL, METODOLOGIA, POLITICA-EDITORIAL, 4 plantillas de issue | `scripts/check-f0.ps1` | F0 |
+| RF-F0-10 | Sin código de producto | No existen `apps/`, `packages/`, `src/`, `pipeline/` ni `package.json` | `scripts/check-f0.ps1` | F0 |
