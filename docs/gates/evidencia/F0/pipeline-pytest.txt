@@ -2,8 +2,8 @@
 # 2026-12-17 22:02:46 -05:00
 # Python 3.14.7
 ============================= test session starts =============================
-platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\evesga\AppData\Local\ley-rescate\venv\Scripts\python.exe
-rootdir: C:\Users\evesga\OneDrive\Documents\GitHub\veedueriapp_reforma\pipeline
+platform win32 -- Python 3.14.7, pytest-9.2.0, pluggy-1.7.0 -- %USERPROFILE%\AppData\Local\ley-rescate\venv\Scripts\python.exe
+rootdir: <repo>\pipeline
 configfile: pyproject.toml
 testpaths: tests
 plugins: anyio-4.16.0

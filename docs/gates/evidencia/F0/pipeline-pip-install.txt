@@ -1,6 +1,6 @@
 # pip install --dry-run -e ./pipeline[dev]
 # 2026-12-17 22:02:46 -05:00
-Obtaining file:///C:/Users/evesga/OneDrive/Documents/GitHub/veedueriapp_reforma/pipeline
+Obtaining file:///<repo>/pipeline
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Checking if build backend supports build_editable: started
@@ -12,7 +12,7 @@ Obtaining file:///C:/Users/evesga/OneDrive/Documents/GitHub/veedueriapp_reforma/
   × Getting requirements to build editable did not run successfully.
   │ exit code: 1
   ╰─> [28 lines of output]
-      C:\Users\evesga\AppData\Local\Temp\pip-build-env-ky8nl6k7\overlay\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+      %USERPROFILE%\AppData\Local\Temp\pip-build-env-ky8nl6k7\overlay\Lib\site-packages\setuptools\config\_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
       !!
       
               ********************************************************************************
@@ -45,6 +45,6 @@ Obtaining file:///C:/Users/evesga/OneDrive/Documents/GitHub/veedueriapp_reforma/
   note: This error originates from a subprocess, and is likely not a problem with pip.
 
 [notice] A new release of pip is available: 26.2.1 -> 26.3.1
-[notice] To update, run: C:\Users\evesga\AppData\Local\ley-rescate\venv\Scripts\python.exe -m pip install --upgrade pip
-ERROR: Failed to build 'file:///C:/Users/evesga/OneDrive/Documents/GitHub/veedueriapp_reforma/pipeline' when getting requirements to build editable
+[notice] To update, run: %USERPROFILE%\AppData\Local\ley-rescate\venv\Scripts\python.exe -m pip install --upgrade pip
+ERROR: Failed to build 'file:///<repo>/pipeline' when getting requirements to build editable
 

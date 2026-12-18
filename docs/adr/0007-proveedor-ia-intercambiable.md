@@ -22,6 +22,8 @@ El anexo del autor fija Ollama local como proveedor por defecto (costo cero, ya 
 
 ## Decisión
 
+> **Enmendada por la Respuesta (2026-12-17).** El punto 3 queda así: se genera una muestra estratificada de **≥ 30 piezas** con ambos proveedores. El juez de grounding es de otra familia que el generador, y el auditor se calibra con un conjunto de oro. El modo (lotes o llamadas síncronas) se decide según la fecha objetivo. El punto 5 queda así: el tope de 20 USD se reemplaza por "la estimación con tokens reales (después de B.2) + 30 %, aprobada por el autor". `generado_con` guarda el digest, el runtime y los parámetros de muestreo. El reporte del auditor incluye una métrica de simetría.
+
 1. **Interfaz única** `Proveedor.generar(system, user, esquema) -> JSON validado`. Ya existe en Python (`pipeline/pipeline/normalize/llm.py`) y se extiende para la generación de contenido. Cada llamada registra proveedor, modelo, tokens de entrada y salida, costo estimado y hash del prompt.
 2. **Normalización:** Ollama por defecto, según la decisión del autor.
 3. **Generación de contenido (F3):**

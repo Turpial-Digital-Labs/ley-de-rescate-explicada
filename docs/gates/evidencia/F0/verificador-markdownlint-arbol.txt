@@ -1,5 +1,5 @@
 # 2026-12-17T22:18:10-05:00 commit f1ec0c148899f1259bd74bd6d1454c88f21bf7dd + arbol de trabajo (ver verificador-check-f0-arbol.txt)
-# cwd=C:/Users/evesga/AppData/Local/ley-rescate/mdlint; config default=true, MD013=false; archivos: 42
+# cwd=%USERPROFILE%/AppData/Local/ley-rescate/mdlint; config default=true, MD013=false; archivos: 42
 markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
 Linting: 42 files
 Summary: 973 issues in 36 files

@@ -1,4 +1,4 @@
-# ADR-0005: Modelo local por defecto `qwen3.5:4b` (Q4_K_M) con contexto limitado; perfil grande `qwen3.5:9b`
+# ADR-0005: Modelo local por defecto `granite4:micro` (8 GB), `qwen3.5:4b` (16 GB) y perfil GPU `ministral-3:8b`, con embeddings fuera del runtime
 
 - **Estado:** aceptado tras objeción, con medición obligatoria en F7 · **decisión enmendada en la Respuesta** (por defecto `granite4:micro`)
 - **Fecha:** 2026-12-17
@@ -26,6 +26,18 @@ Datos de las model cards (Hugging Face) y de `ollama.com/library/<modelo>/tags`,
 Perfil grande, para GPU de 8 GB de VRAM: `qwen3.5:9b`, que ocupa 7,6 GB y queda **al límite**, o `ministral-3:8b`, con ~6,5–7 GB estimados.
 
 ## Decisión
+
+> **Enmendada por la Respuesta (2026-12-17).** Lo vigente:
+>
+> - perfil 8 GB (Windows 11 + WSL2 con `memory=5GB`) → **`granite4:micro`**;
+> - perfil 16 GB → `qwen3.5:4b`;
+> - perfil GPU → `ministral-3:8b`;
+> - embeddings con multilingual-e5-small dentro del MCP, no en Ollama;
+> - umbrales: primer token ≤ 15 s y respuesta completa ≤ 60 s;
+> - razonamiento desactivado, `num_ctx` sale de la medición, modelos fijados por digest;
+> - el perfil se elige a mano, no de forma "automática".
+>
+> El texto que sigue es la propuesta original, que queda como registro.
 
 - **Por defecto: `qwen3.5:4b`** con `num_ctx` limitado a 8192. Con 256K de contexto, la caché KV no cabe en la memoria. El RAG entrega fragmentos cortos, así que 8K bastan.
 - **Plan B automático: `granite4:micro`** (unos 2 GB). El README del Docker lo indica para equipos con poca memoria libre, y un perfil del compose lo selecciona.

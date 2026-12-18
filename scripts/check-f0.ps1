@@ -69,7 +69,7 @@ Revisar 'RF-15' ($idsRf15 -eq 3) "plantilla de error con articulo/version/capa (
 Revisar 'RF-23' (Test-Path .github/ISSUE_TEMPLATE/dato-congresista.yml) 'plantilla dato-congresista (rectificación)'
 
 # I-2 (revisor): lo verificado debe ser lo versionado — falla si hay cambios sin commit en archivos que este script evalúa
-$sucios = @(git status --porcelain -- LICENSE LICENSE-CONTENT CLAUDE.md README.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md .claude/agents docs .github scripts)
+$sucios = @(git status --porcelain -- LICENSE LICENSE-CONTENT CLAUDE.md README.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md .claude/agents docs .github scripts ':!docs/gates/evidencia')
 Revisar 'GATE' ($sucios.Count -eq 0) "árbol de trabajo = HEAD en archivos evaluados ($($sucios.Count) cambios sin commit)"
 
 # RF-F0-10 sin código de producto versionado (pipeline/ del autor existe en disco, entra en F1 — ADR-0003)

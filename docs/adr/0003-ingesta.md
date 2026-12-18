@@ -1,4 +1,4 @@
-# ADR-0003: Ingesta en Python sobre el pipeline existente, sustituyendo PyMuPDF (AGPL)
+# ADR-0003: Ingesta en Python sobre el pipeline existente; motor de PDF decidido por benchmark (PyMuPDF se mantiene para la primera publicación)
 
 - **Estado:** aceptado tras objeción (Python sobre el pipeline del autor) · **propuesto** (motor de PDF, hasta el benchmark B.1)
 - **Fecha:** 2026-12-17
@@ -45,6 +45,8 @@ Para el motor de PDF dentro de Python:
 | pypdf 7.4.1 | BSD-3 | Solo texto plano |
 
 ## Decisión
+
+> **Enmendada por la Respuesta (2026-12-17).** El punto 2 ("se reemplaza PyMuPDF") **no está vigente**. PyMuPDF se mantiene para la primera publicación porque no se distribuye ni se ofrece como servicio en red. El motor y el respaldo de OCR (por página) se deciden con el benchmark B.1 sobre 3 PDF reales. La tarea "1.4" del plan anterior corresponde ahora a B.1, fuera de la ruta crítica. El commit de línea base en A.3 **excluye la semilla de Croma**. Lea la Respuesta para el detalle.
 
 1. **Ingesta en Python**, conservando la arquitectura y las pruebas del pipeline del autor. Es el único componente Python del monorepo y entrega YAML/JSON validados contra los esquemas compartidos (ADR-0006).
 2. **Se reemplaza PyMuPDF** en `pipeline/pipeline/extract/pdf.py`, que es un módulo aislado de unos 3 KB:

@@ -1,6 +1,6 @@
 # 2026-12-17T22:19:40-05:00 commit df87c0090fb9be6fd6bfbf6e6e13a37b9a09d8ac; git status --short: []
-# cwd=C:/Users/evesga/AppData/Local/ley-rescate/mdlint (fuera del repo); config default=true, MD013=false; archivos: 45
-$ npx --yes markdownlint-cli2@0.24.2 --config C:/Users/evesga/AppData/Local/ley-rescate/mdlint/.markdownlint-cli2.jsonc :<ruta-absoluta> ...
+# cwd=%USERPROFILE%/AppData/Local/ley-rescate/mdlint (fuera del repo); config default=true, MD013=false; archivos: 45
+$ npx --yes markdownlint-cli2@0.24.2 --config %USERPROFILE%/AppData/Local/ley-rescate/mdlint/.markdownlint-cli2.jsonc :<ruta-absoluta> ...
 markdownlint-cli2 v0.24.2 (markdownlint v0.42.2)
 Linting: 45 files
 Summary: 1035 issues in 39 files

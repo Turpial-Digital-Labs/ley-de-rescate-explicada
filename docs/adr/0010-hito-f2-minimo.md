@@ -27,8 +27,8 @@ Se crea el **hito F2-mínimo**, con fecha objetivo **48–72 h después del cier
 5. Enlaces a todos los documentos oficiales de la ficha de la Cámara: los 75 PDF, con su hash.
 6. Metodología, aviso legal y "Reportar error".
 
-**Tareas de F1 que entran al F2-mínimo:** 1.1 (monorepo), 1.2 (esquemas), 1.3 (entrada del pipeline), 1.5 (fuentes y descarga), 1.7 (hitos) y 1.8 (estado).
-**Tareas que quedan por fuera:** 1.4 (motor de PDF), 1.6 (extracción) y 1.9 (directorio). Pasan al hito "F2-completo".
+**Tareas del F2-mínimo**, según la numeración del plan v2 ([`F1-F2.md`](../plan/F1-F2.md)): A.1 (monorepo), A.2 (esquemas), A.3 (entrada del pipeline), A.4 (fuentes y descarga), A.5 (hitos y totales), A.6 (estado), A.7 y A.7b (sitio y canales), A.8 (pruebas), A.9 (despliegue) y A.10 (gate).
+**Tareas del hito "F2-completo":** B.1 (benchmark del motor de PDF), B.2 (extracción), B.3 (alineación), B.4 (directorio), B.5 y B.5b (fichas), B.6 (escala) y B.7 (gate).
 
 **Gate del F2-mínimo:** se aplican los 7 pasos del protocolo **sobre ese alcance**. Los umbrales de RNF-01, RNF-02, RNF-07, RNF-10 y RNF-12 son los mismos, sin rebajas. Los requisitos que quedan por fuera se marcan ⏳ con su hito.
 
