@@ -1,6 +1,6 @@
 # Requerimientos funcionales (RF)
 
-> Mantenido por `analista-requerimientos`. Versión F0 — 2026-12-17. Base: `docs/PROMPT-MAESTRO.md` §4, refinado para que cada criterio sea medible por una prueba automatizada.
+> Mantenido por `analista-requerimientos`. Versión F0 — 2026-12-17 (revisada al cierre del gate F0). Base: `docs/PROMPT-MAESTRO.md` §4, refinado para que cada criterio sea medible por una prueba automatizada.
 > Convención de pruebas: `*.test.ts` (unitarias, Vitest o equivalente según ADR-0001), `e2e/*.spec.ts` (E2E), `scripts/check-*.ts` (verificaciones de datos en CI). Las rutas son las previstas; se confirman al implementar.
 
 ## Definiciones comunes
@@ -8,6 +8,7 @@
 - **Versión del texto** (`version_id`): `radicado`, `primer-debate`, `ponencia-2d-camara`, `plenaria-camara`, `ponencia-2d-senado`, `plenaria-senado`, `conciliado`, `ley`. La lista final se fija en F1 según los documentos que existan (ADR-0004/ingesta).
 - **Pieza publicada**: contenido IA con `auditoria.estado = aprobado`. Si no, la ficha muestra "explicación en preparación".
 - **Móvil de referencia**: viewport 360×640, perfil de Lighthouse "móvil" con red 4G lenta y CPU ×4.
+- **Fases e hitos** (plan v2, [ADR-0010](../adr/0010-hito-f2-minimo.md)): F1 y F2 se entregan en dos hitos, cada uno con su gate y sin rebajar umbrales. **F2-mínimo = hito A** del [plan](../plan/F1-F2.md) (A.1–A.10; absorbe de F1 el monorepo, los esquemas, el pipeline, las fuentes, los hitos y el estado). **F2-completo = hito B** (B.1–B.7; motor de PDF, extracción, alineación, directorio, fichas y buscador). Cuando la columna "Fase" dice F1 o F2 sin calificar, el hito en que se verifica es el de la columna "Fase / hito" de la [matriz de trazabilidad](matriz-trazabilidad.md).
 
 ## Contenido por artículo
 
@@ -27,11 +28,11 @@
 | RF-12 | Posiciones de bancada atribuidas con cita | Toda posición tiene cita textual, URL y fecha; sin cita no se publica; mismo formato para todas las bancadas | Esquema (cita obligatoria); `scripts/check-posiciones.ts` | F4 |
 | RF-13 | Glosario ciudadano con analogías | Términos en `data/glosario.yaml`; la primera aparición de cada término en una ficha enlaza a su definición (solo la primera) | `glosario.test.ts` (enlaza primera aparición, ignora apariciones dentro de otras palabras) | F2 (glosario), F3 (enlazado automático) |
 | RF-14 | Infografías SVG generadas con código, con texto alternativo | Cada SVG tiene `<title>`, `<desc>` y `alt` no vacío derivado de los datos; legible a 360 px (texto ≥ 12 px efectivos); sin logos, rostros ni colores de partido | `svg.test.ts` (snapshot + presencia de title/desc); axe sobre páginas con infografías | F3 |
-| RF-15 | Reportar error: issue de GitHub prellenado | Botón en cada ficha abre `issues/new?template=error-contenido.yml` con artículo, versión y capa prellenados (parámetros URL) | `reportar-error.test.ts` (construcción de URL, escape); plantilla existe en `.github/ISSUE_TEMPLATE/` | F0 (plantilla), F2 (botón) |
+| RF-15 | Reportar error: issue de GitHub prellenado | Botón en cada ficha abre `issues/new?template=error-contenido.yml` con artículo, versión y capa prellenados (parámetros URL) | `reportar-error.test.ts` (construcción de URL, escape); plantilla existe en `.github/ISSUE_TEMPLATE/` | F0 (plantilla), F2-mínimo (enlace general en el pie), F2-completo (botón por ficha) |
 | RF-15b | Reportar error **sin cuenta** | Junto al botón de GitHub, un enlace `mailto:` a un correo público del proyecto con el mismo asunto prellenado (artículo, versión, capa); sin formularios con servidor ni terceros. **Correo pendiente del autor** | `reportar-error.test.ts` (mailto bien formado y escapado) | F2-mínimo |
-| RF-23 | Rectificación para personas nombradas | Página que explica cómo un congresista u otra persona nombrada pide corregir un dato sobre sí misma (voto, partido, impedimento, posición atribuida), por correo o por la plantilla `dato-congresista.yml`; respuesta en ≤ 5 días hábiles; si procede, la corrección se publica y queda en el registro de correcciones | Plantilla existe; `e2e/pie.spec.ts` (enlace en el pie); registro del tiempo de respuesta por caso | F2-mínimo |
-| RF-24 | Registro público de correcciones | Página "Correcciones" generada en build desde los commits `data:` y `content:` que corrigen datos publicados (fecha, qué cambió, fuente) | `correcciones.test.ts` (parseo de commits de ejemplo) | F2-completo |
 | RF-16 | Página "Metodología y política editorial" | Página publicada, enlazada desde el pie de todas las páginas; describe fuentes, uso de IA, guardias, correcciones y responsable | `e2e/pie.spec.ts` (enlace presente en todas las plantillas) | F0 (borrador), F2 (página) |
+| RF-23 | Rectificación para personas nombradas | Página que explica cómo un congresista u otra persona nombrada pide corregir un dato sobre sí misma (voto, partido, impedimento, posición atribuida), por correo o por la plantilla `dato-congresista.yml`; respuesta en ≤ 5 días hábiles; si procede, la corrección se publica y queda en el registro de correcciones. Procede solo con una fuente de igual o mayor jerarquía que la del dato publicado (`CLAUDE.md` § Fuentes): la solicitud por sí sola nunca cambia un voto ni un partido; si no procede, se responde con la fuente que sostiene el dato | Plantilla existe; `e2e/pie.spec.ts` (enlace en el pie); registro del tiempo de respuesta por caso | F2-mínimo |
+| RF-24 | Registro público de correcciones | Página "Correcciones" generada en build desde los commits `data:` y `content:` que corrigen datos publicados (fecha, qué cambió, fuente) | `correcciones.test.ts` (parseo de commits de ejemplo) | F2-completo |
 
 ## Datos, integración y operación
 
@@ -57,4 +58,5 @@
 | RF-F0-07 | ADRs con objeción y respuesta | ADR de stack, hosting, ingesta, votaciones y modelo local (mínimo), cada uno con "Objeción del contradictor" y "Respuesta" | `scripts/check-f0.ps1` | F0 |
 | RF-F0-08 | Plan F1–F2 con estimado | `docs/plan/F1-F2.md` con tareas, dependencias, riesgos y estimado | Revisión del analista | F0 |
 | RF-F0-09 | Documentación de comunidad | README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG, AVISO-LEGAL, METODOLOGIA, POLITICA-EDITORIAL, 4 plantillas de issue | `scripts/check-f0.ps1` | F0 |
-| RF-F0-10 | Sin código de producto | No existen `apps/`, `packages/`, `src/`, `pipeline/` ni `package.json` | `scripts/check-f0.ps1` | F0 |
+| RF-F0-10 | Sin código de producto | Ningún archivo bajo `apps/`, `packages/`, `src/`, `pipeline/` ni `package.json` está versionado ni en el índice (`git ls-files` + `git diff --cached`). El `pipeline/` del autor puede existir en disco, excluido en `.git/info/exclude`; entra en el hito A (ADR-0003, plan A.3) | `scripts/check-f0.ps1` | F0 |
+| RF-F0-11 | Evidencia ejecutada archivada | `docs/gates/evidencia/F0/` contiene ≥ 5 salidas en crudo, cada una con el comando o la fuente y su fecha en la cabecera; todo ✅ de la matriz de F0 enlaza a uno de esos archivos o a un documento versionado | `scripts/check-f0.ps1` (conteo) + analista (cabeceras y enlaces de la matriz) | F0 |

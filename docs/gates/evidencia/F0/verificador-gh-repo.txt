@@ -1,0 +1,4 @@
+# 2026-12-17T22:09:39-05:00 commit f1ec0c148899f1259bd74bd6d1454c88f21bf7dd
+$ gh repo view Turpial-Digital-Labs/ley-de-rescate-explicada --json visibility,licenseInfo
+{"licenseInfo":{"key":"mit","name":"MIT License","nickname":""},"visibility":"PUBLIC"}
+exit=0

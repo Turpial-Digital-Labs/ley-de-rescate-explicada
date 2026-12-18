@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Este canal tiene prioridad: respondemos en un máximo de 5 días hábiles. Si usted es la persona nombrada o la representa, indíquelo.
-        Si prefiere no usar GitHub, escriba al correo de rectificaciones publicado en la página de Metodología.
+        Para quien no tenga cuenta de GitHub se habilitará un correo de rectificaciones, que se publicará en la página de Metodología.
   - type: input
     id: persona
     attributes:

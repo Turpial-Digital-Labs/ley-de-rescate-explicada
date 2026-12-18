@@ -26,7 +26,7 @@ Más detalle en [Metodología](docs/METODOLOGIA.md), [Política editorial](docs/
 ## Cómo contribuir
 
 Lea [CONTRIBUTING.md](CONTRIBUTING.md). Si encuentra un error de contenido, abra un
-[issue de error de contenido](../../issues/new/choose).
+[issue de error de contenido](https://github.com/Turpial-Digital-Labs/ley-de-rescate-explicada/issues/new/choose).
 
 ## Licencias
 

@@ -1,0 +1,161 @@
+# Salida de: pwsh -NoProfile -File scripts/check-f0.ps1
+# Ejecutado por analista-requerimientos: 2026-12-18T03:08:33Z (UTC); HEAD f1ec0c1
+# git status --porcelain (cambios sin confirmar al momento):
+#   ?? docs/gates/evidencia/F0/check-f0-analista.txt
+#   ?? docs/gates/evidencia/F0/verificador-check-f0.txt
+
+[OK  ] RF-F0-01 - LICENSE es MIT
+[OK  ] RF-F0-01 - LICENSE-CONTENT es CC BY 4.0
+[OK  ] RF-F0-02 - CLAUDE.md con protocolo
+[OK  ] RF-F0-03 - agente analista-requerimientos con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente contradictor con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente revisor-codigo con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente verificador-calidad con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente auditor-contenido con frontmatter name/description/tools
+[OK  ] RF-F0-04 - docs/requerimientos/RF.md : 35 requisitos, 0 con columnas faltantes
+[OK  ] RF-F0-04 - docs/requerimientos/RNF.md : 16 requisitos, 0 con columnas faltantes
+[OK  ] RF-F0-04 - RF-01..22+ (24) y RNF-01..14+ (16)
+[OK  ] RF-F0-04 - matriz de trazabilidad
+[OK  ] RF-F0-05 - verificaci de hechos de partida
+[OK  ] RF-F0-05 - inventario de fuentes de votaciones
+[OK  ] RF-F0-06 - 2 archivos de inventario
+[OK  ] RF-F0-06 - inventario-datos-ia-hosting.md tiene fecha de consulta
+[OK  ] RF-F0-06 - inventario-sitio-y-calidad.md tiene fecha de consulta
+[OK  ] RF-F0-07 - 10 ADR (mimo 5)
+[OK  ] RF-F0-07 - 0001-stack-del-sitio.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0001-stack-del-sitio.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0002-hosting.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0002-hosting.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0003-ingesta.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0003-ingesta.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0004-estrategia-de-votaciones.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0004-estrategia-de-votaciones.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0005-modelo-local.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0005-modelo-local.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0006-esquemas-y-validacion-de-datos.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0006-esquemas-y-validacion-de-datos.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0007-proveedor-ia-intercambiable.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0007-proveedor-ia-intercambiable.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0008-chat-rag-docker.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0008-chat-rag-docker.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0009-fuentes-de-datos.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0009-fuentes-de-datos.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0010-hito-f2-minimo.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0010-hito-f2-minimo.md sin 'decisi reabierta'
+[OK  ] RF-F0-11 - evidencia ejecutada archivada en docs/gates/evidencia/F0 (9 archivos)
+[OK  ] RF-F0-08 - plan F1-F2
+[OK  ] RF-F0-09 - README.md
+[OK  ] RF-F0-09 - CONTRIBUTING.md
+[OK  ] RF-F0-09 - CODE_OF_CONDUCT.md
+[OK  ] RF-F0-09 - SECURITY.md
+[OK  ] RF-F0-09 - CHANGELOG.md
+[OK  ] RF-F0-09 - docs/AVISO-LEGAL.md
+[OK  ] RF-F0-09 - docs/METODOLOGIA.md
+[OK  ] RF-F0-09 - docs/POLITICA-EDITORIAL.md
+[OK  ] RF-F0-09 - plantilla error-contenido
+[OK  ] RF-F0-09 - plantilla dato-desactualizado
+[OK  ] RF-F0-09 - plantilla accesibilidad
+[OK  ] RF-F0-09 - plantilla bug
+[OK  ] RF-15 - plantilla de error con articulo/version/capa
+[OK  ] RF-F0-10 - sin cigo de producto
+
+Resultado: 0 falla(s)
+# codigo de salida: 0
+
+# ---- Comprobaciones complementarias del analista (2026-12-17 22:10:27 -0500) ----
+$ git ls-remote origin refs/heads/main
+f1ec0c148899f1259bd74bd6d1454c88f21bf7dd	refs/heads/main
+$ git rev-parse HEAD
+f1ec0c148899f1259bd74bd6d1454c88f21bf7dd
+$ grep -n pipeline/ .git/info/exclude
+8:pipeline/
+$ git ls-files | grep -cE "^(apps|packages|src|pipeline)/|^package.json$"
+0
+$ grep -ciE "terceros|third.party" LICENSE-CONTENT  (excepci贸n de datos de terceros en LICENSE-CONTENT)
+0
+$ grep -n "Excepci贸n" README.md
+35:- **Excepci贸n:** los datos de terceros en `data/terceros/` conservan su licencia original, indicada en cada carpeta. Por ejemplo, el directorio de representantes de datos.gov.co (`5pt5-nxdp`) es CC BY-SA 4.0. No se relicencian.
+$ ls .github/ISSUE_TEMPLATE/
+accesibilidad.yml
+bug.yml
+config.yml
+dato-congresista.yml
+dato-desactualizado.yml
+error-contenido.yml
+$ grep -nE "id: " .github/ISSUE_TEMPLATE/dato-congresista.yml
+12:    id: persona
+18:    id: tipo
+25:    id: dice
+31:    id: correcto
+38:    id: relacion
+$ filas de la tabla de F0-hechos-de-partida.md con 7 columnas no vac铆as / total
+15 / 27
+$ grep -E "^\| (RF|RNF)-[0-9A-Za-z-]+ " RF.md RNF.md | IDs duplicados
+(fin de duplicados)
+$ (aclaraci贸n) solo la "Tabla de verificaci贸n" (l铆neas 12-26): filas con 7 columnas no vac铆as / total
+15 / 15
+  (las otras 12 filas del total anterior pertenecen a la tabla "Hechos nuevos relevantes", de 3 columnas)
+$ grep -c "http" en la columna Fuente de esas filas
+15 / 15
+
+# ---- Segunda corrida, despu茅s de las correcciones del analista a RF.md, RNF.md y la matriz (2026-12-17 22:12:05 -0500) ----
+$ pwsh -NoProfile -File scripts/check-f0.ps1
+[OK  ] RF-F0-01 - LICENSE es MIT
+[OK  ] RF-F0-01 - LICENSE-CONTENT es CC BY 4.0
+[OK  ] RF-F0-02 - CLAUDE.md con protocolo
+[OK  ] RF-F0-03 - agente analista-requerimientos con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente contradictor con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente revisor-codigo con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente verificador-calidad con frontmatter name/description/tools
+[OK  ] RF-F0-03 - agente auditor-contenido con frontmatter name/description/tools
+[OK  ] RF-F0-04 - docs/requerimientos/RF.md : 36 requisitos, 0 con columnas faltantes
+[OK  ] RF-F0-04 - docs/requerimientos/RNF.md : 16 requisitos, 0 con columnas faltantes
+[OK  ] RF-F0-04 - RF-01..22+ (24) y RNF-01..14+ (16)
+[OK  ] RF-F0-04 - matriz de trazabilidad
+[OK  ] RF-F0-05 - verificaci de hechos de partida
+[OK  ] RF-F0-05 - inventario de fuentes de votaciones
+[OK  ] RF-F0-06 - 2 archivos de inventario
+[OK  ] RF-F0-06 - inventario-datos-ia-hosting.md tiene fecha de consulta
+[OK  ] RF-F0-06 - inventario-sitio-y-calidad.md tiene fecha de consulta
+[OK  ] RF-F0-07 - 10 ADR (mimo 5)
+[OK  ] RF-F0-07 - 0001-stack-del-sitio.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0001-stack-del-sitio.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0002-hosting.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0002-hosting.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0003-ingesta.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0003-ingesta.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0004-estrategia-de-votaciones.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0004-estrategia-de-votaciones.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0005-modelo-local.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0005-modelo-local.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0006-esquemas-y-validacion-de-datos.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0006-esquemas-y-validacion-de-datos.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0007-proveedor-ia-intercambiable.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0007-proveedor-ia-intercambiable.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0008-chat-rag-docker.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0008-chat-rag-docker.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0009-fuentes-de-datos.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0009-fuentes-de-datos.md sin 'decisi reabierta'
+[OK  ] RF-F0-07 - 0010-hito-f2-minimo.md con objeci y respuesta
+[OK  ] RF-F0-07 - 0010-hito-f2-minimo.md sin 'decisi reabierta'
+[OK  ] RF-F0-11 - evidencia ejecutada archivada en docs/gates/evidencia/F0 (14 archivos)
+[OK  ] RF-F0-08 - plan F1-F2
+[OK  ] RF-F0-09 - README.md
+[OK  ] RF-F0-09 - CONTRIBUTING.md
+[OK  ] RF-F0-09 - CODE_OF_CONDUCT.md
+[OK  ] RF-F0-09 - SECURITY.md
+[OK  ] RF-F0-09 - CHANGELOG.md
+[OK  ] RF-F0-09 - docs/AVISO-LEGAL.md
+[OK  ] RF-F0-09 - docs/METODOLOGIA.md
+[OK  ] RF-F0-09 - docs/POLITICA-EDITORIAL.md
+[OK  ] RF-F0-09 - plantilla error-contenido
+[OK  ] RF-F0-09 - plantilla dato-desactualizado
+[OK  ] RF-F0-09 - plantilla accesibilidad
+[OK  ] RF-F0-09 - plantilla bug
+[OK  ] RF-15 - plantilla de error con articulo/version/capa
+[OK  ] RF-F0-10 - sin cigo de producto
+
+Resultado: 0 falla(s)
+# codigo de salida: 0
+$ IDs duplicados en RF.md y RNF.md
+(fin de duplicados)

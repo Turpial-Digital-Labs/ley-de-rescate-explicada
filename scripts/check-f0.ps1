@@ -64,7 +64,13 @@ foreach ($f in 'README.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','SECURITY.md',
 foreach ($f in 'error-contenido','dato-desactualizado','accesibilidad','bug') {
   Revisar 'RF-F0-09' (Test-Path ".github/ISSUE_TEMPLATE/$f.yml") "plantilla $f"
 }
-Revisar 'RF-15' (Select-String -Path .github/ISSUE_TEMPLATE/error-contenido.yml -Pattern 'id: (articulo|version|capa)$' -AllMatches | Measure-Object).Count -eq 3 'plantilla de error con articulo/version/capa'
+$idsRf15 = @(Select-String -Path .github/ISSUE_TEMPLATE/error-contenido.yml -Pattern '^\s*id: (articulo|version|capa)\s*$').Count
+Revisar 'RF-15' ($idsRf15 -eq 3) "plantilla de error con articulo/version/capa ($idsRf15 de 3)"
+Revisar 'RF-23' (Test-Path .github/ISSUE_TEMPLATE/dato-congresista.yml) 'plantilla dato-congresista (rectificación)'
+
+# I-2 (revisor): lo verificado debe ser lo versionado — falla si hay cambios sin commit en archivos que este script evalúa
+$sucios = @(git status --porcelain -- LICENSE LICENSE-CONTENT CLAUDE.md README.md CONTRIBUTING.md CODE_OF_CONDUCT.md SECURITY.md CHANGELOG.md .claude/agents docs .github scripts)
+Revisar 'GATE' ($sucios.Count -eq 0) "árbol de trabajo = HEAD en archivos evaluados ($($sucios.Count) cambios sin commit)"
 
 # RF-F0-10 sin código de producto versionado (pipeline/ del autor existe en disco, entra en F1 — ADR-0003)
 $versionados = @(git ls-files) + @(git diff --cached --name-only)

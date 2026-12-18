@@ -1,0 +1,127 @@
+# 2026-12-17T22:10:26-05:00 commit f1ec0c148899f1259bd74bd6d1454c88f21bf7dd
+# fuentes: docs/verificacion/*.md, docs/adr/*.md, docs/dependencias/*.md, docs/PROMPT-ERRATAS.md; secuencial (sin concurrencia), >=3,2 s entre peticiones al mismo host, timeout 20 s, HEAD y GET si HEAD>=400
+# columnas: estado, codigo HTTP, URL, metodo(->URL final), archivos que la citan
+OK	200	http://leyes.senado.gov.co/proyectos/index.php/	HEAD -> https://leyes.senado.gov.co/proyectos/index.php/	docs/verificacion/F0-fuentes-votaciones.md
+OMITIDA	-	https://api.npmjs.org/downloads/point/last-week/PAQUETE	(plantilla (PAQUETE))	docs/dependencias/inventario-sitio-y-calidad.md
+OMITIDA	-	https://apicongresovisible.uniandes.edu.co/apicliente/actividadeslegislativas/getVotaciones	(excluida por instruccion)	docs/verificacion/F0-fuentes-votaciones.md
+OMITIDA	-	https://apicongresovisible.uniandes.edu.co/apicliente/actividadeslegislativas/getVotaciones?page=1&rows=3	(excluida por instruccion)	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://congresovisible.uniandes.edu.co/	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://developers.cloudflare.com/pages/platform/limits/	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://developers.cloudflare.com/workers/platform/pricing/	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://docs.anythingllm.com/mcp-compatibility/overview	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+CAIDO	404	https://docs.openwebui.com/features/mcp	GET	docs/dependencias/inventario-datos-ia-hosting.md
+OMITIDA	-	https://duvaliertributaria.pages.dev/api/data	(excluida por instruccion)	docs/verificacion/F0-fuentes-votaciones.md
+OMITIDA	-	https://duvaliertributaria.pages.dev/robots.txt	(excluida por instruccion)	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://eltiempo.com/politica/congreso/ley-de-rescate-fiscal-y-reforma-tributaria-ultimas-noticias-reacciones-y-decisiones-en-medio-del-debate-en-el-congreso-3609690	HEAD -> https://www.eltiempo.com/politica/congreso/ley-de-rescate-fiscal-y-reforma-tributaria-ultimas-noticias-reacciones-y-decisiones-en-medio-del-debate-en-el-congreso-3609690	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://eltiempo.com/politica/congreso/ley-de-rescate-fiscal-y-reforma-tributaria-ultimas-noticias-reacciones-y-decisiones-en-medio-del-debate-en-el-congreso-3609956	HEAD -> https://www.eltiempo.com/politica/congreso/ley-de-rescate-fiscal-y-reforma-tributaria-ultimas-noticias-reacciones-y-decisiones-en-medio-del-debate-en-el-congreso-3609956	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://forbes.co/2026/12/14/actualidad/ponencia-de-ley-de-rescate-quedo-firmada-y-el-congreso-empezaria-a-debatirla-este-martes/	HEAD -> https://forbes.co/actualidad/ponencia-de-ley-de-rescate-quedo-firmada-y-el-congreso-empezaria-a-debatirla-este-martes	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://github.com/LibreChat-AI/LibreChat	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/Mintplex-Labs/anything-llm	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/Turpial-Digital-Labs/ley-de-rescate-explicada	HEAD	docs/adr/0003-ingesta.md
+OK	200	https://github.com/anthropics/anthropic-sdk-typescript	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/asg017/sqlite-vec	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/camelot-dev/camelot	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/chroma-core/chroma	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/cloudflare/agents	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/containers/ramalama	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/docling-project/docling	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/ggml-org/llama.cpp	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/jsvine/pdfplumber	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/lancedb/lancedb	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/modelcontextprotocol/typescript-sdk	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/modesty/pdf2json	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/mozilla/pdf.js	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/mudler/LocalAI	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/ollama/ollama	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/open-webui/open-webui	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/opendatalab/MinerU	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/opendataloader-project/opendataloader-pdf	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/oramasearch/orama	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/punkpeye/fastmcp	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/pymupdf/PyMuPDF	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/qdrant/qdrant	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/turpial-digital-labs	HEAD	docs/adr/0003-ingesta.md
+OK	200	https://github.com/unjs/unpdf	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://github.com/vllm-project/vllm	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://hub.docker.com/r/ollama/ollama	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/BAAI/bge-m3	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/Qwen/Qwen3-Embedding-0.6B	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/Qwen/Qwen3.5-4B	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/Qwen/Qwen3.5-9B	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/google/embeddinggemma-300m	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/google/gemma-4-12B-it	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/google/gemma-4-E2B-it	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/ibm-granite/granite-4.0-micro	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/intfloat/multilingual-e5-small	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/meta-llama/Llama-3.2-3B-Instruct	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://incp.org.co/publicaciones/infoincp-publicaciones/impuestos/2025/12/dian-fijo-en-52-374-en-valor-de-la-uvt-para-el-ano-gravable-2026/	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+ERROR	-	https://normograma.dian.gov.co/dian/compilacion/docs/resolucion_dian_0238_2025.htm	HEAD ConnectTimeout: timed out	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://ollama.com/library/granite4	GET	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://ollama.com/library/ministral-3	GET	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://ollama.com/library/qwen3.5	GET	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://pypi.org/project/docling/	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://pypi.org/project/opendataloader-pdf/	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://senado.gov.co/index.php/transparencia/datos-abiertos/documentos	HEAD -> https://www.senado.gov.co/	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://svrpubindc.imprenta.gov.co/senado/	HEAD	docs/verificacion/F0-fuentes-votaciones.md,docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://svrpubindc.imprenta.gov.co/senado/index2.xhtml?ent=Senado&fec=30-11-2026&num=1958&consec=88355	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://ts.sdk.modelcontextprotocol.io/v2/	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://urosario.edu.co/grupo-de-estudios-de-la-democracia/congresistas-y-partidos	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://vercel.com/docs/limits/fair-use-guidelines	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://vercel.com/docs/plans/hobby	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://vercel.com/legal/terms	HEAD	docs/adr/0002-hosting.md,docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=41188	HEAD	docs/verificacion/F0-fuentes-votaciones.md,docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=4125	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/gobierno-convoca-al-congreso-a-sesiones-extraordinarias-para-ley-de-rescate-y-autonomia-presupuestal-del-cne	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/la-proxima-semana-definitiva-para-la-ley-de-rescate-economico	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/ley-rescate-economico/	HEAD	docs/verificacion/F0-fuentes-votaciones.md,docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/plenaria-de-la-camara-avanza-en-la-aprobacion-del-articulado-de-la-ley-de-rescate-fiscal	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/reforma-tributaria/	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/07/proyectos-ley/documentos/proyecto-36102/P.L.004-2026SC-REFORMA-TRIBUTARIA.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/10/proyectos-ley/documentos/proyecto-36548/PROYECTO-DE-LEY-Rescate-Economico-2026-VSD-RADICADA-1.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/publicaciones/proyecto-36548/PONENCIA-ALTERNATIVA-P.L.-LEY-DE-RESCATE.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/11/proyectos-ley/publicaciones/proyecto-36548/PONENCIA-NEGATIVA-LEY-DE-RESCATE-1.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/INFORME-DE-PONENCIA-02_12_2026-VF.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/PONENCIA-ALTERNATIVA-RESCATE-FISCAL-Partido-Verde.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/Ponenccia-Negativa.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/Ponencia-Alternativa-HR-Catherine-Juvinao-Clavijo-Rad1481.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/Ponencia-Mayoritaria.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/Ponencia_alternativa_2do_debate_PL477_CAMARA_Andrea_Vargas.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/Proposiciones-Aprobadas-Plenaria-16-de-diciembre-del-2026-.pdf	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/TEXTO-APROBADO-PRIMER-DEBATE-PROYECTO-DE-LEY-N°.-477-DE-2026-C-328-DE-2026-S-RESCATE-ECONOMICO.pdf	HEAD -> https://www.camara.gov.co/wp-content/uploads/2026/12/proyectos-ley/publicaciones/proyecto-36548/TEXTO-APROBADO-PRIMER-DEBATE-PROYECTO-DE-LEY-N%C2%B0.-477-DE-2026-C-328-DE-2026-S-RESCATE-ECONOMICO.pdf	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.datos.gov.co/api/views/5pt5-nxdp.json	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.datos.gov.co/api/views/kcxp-nxum.json	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.datos.gov.co/d/48i3-vuny	HEAD -> https://www.datos.gov.co/Funci-n-p-blica/ASISTENCIA-HONORABLES-REPRESENTANTES-SESIONES-PLEN/48i3-vuny	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.datos.gov.co/d/ucmr-52df	HEAD -> https://www.datos.gov.co/Funci-n-p-blica/VOTACIONES-SESIONES-PLENARIA-SENADO-DE-LA-REPUBLIC/ucmr-52df	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.datos.gov.co/resource/48i3-vuny.json?$limit=2	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.datos.gov.co/resource/5pt5-nxdp.json?$limit=3	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.datos.gov.co/resource/ucmr-52df.json	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OMITIDA	-	https://www.datos.gov.co/resource/ucmr-52df.json?$select=max(fecha	(URL truncada por la extraccion (contiene parentesis))	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.dian.gov.co/Prensa/Paginas/NN-Proyecto-de-Resolucion-25-11-2026.aspx	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.eltiempo.com/politica/congreso/senado-aprobo-33-articulos-de-la-ley-de-rescate-fiscal-y-elimino-13-en-la-segunda-jornada-de-debate-soat-combustibles-y-cajas-de-compensacion-salen-3609958	HEAD	docs/verificacion/F0-hechos-de-partida.md
+ERROR	-	https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=41188	HEAD ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1082)	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.infobae.com/colombia/2026/12/17/asi-va-la-ley-de-rescate-economico-senado-aprueba-33-articulos-y-camara-suma-18-el-debate-sigue-este-jueves/	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.infobae.com/colombia/2026/12/17/camara-aprobo-facultades-extraordinarias-para-abelardo-de-la-espriella-por-seis-meses-asi-podria-reorganizar-el-estado/	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.lasillavacia.com/silla-nacional/asi-votaron-las-reformas-de-petro-los-congresistas-que-quieren-reelegirse/	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.librechat.ai/docs/features/mcp	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://www.minhacienda.gov.co/w/una-reforma-tributaria-progresiva-justa-y-necesaria	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.noticiasrcn.com/colombia/congreso-aprobo-con-54-votos-la-ponencia-mayoritaria-de-la-ley-de-rescate-economico-1088469	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.npmjs.com/package/@anthropic-ai/sdk	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://www.npmjs.com/package/@modelcontextprotocol/sdk	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://www.npmjs.com/package/@opendataloader/pdf	HEAD	docs/dependencias/inventario-datos-ia-hosting.md
+OK	200	https://www.senado.gov.co/	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.senado.gov.co/index.php/documentos/senado-prensa/asistencia/asistencia-votaciones-y-verificacion	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://www.senado.gov.co/index.php/el-senado/noticias/7803-comisiones-aprueban-ponencia-mayoritaria-del-rescate-economico	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.senado.gov.co/index.php/el-senado/noticias/7805-con-votaciones-en-bloque-se-acelera-el-tramite-del-rescate-economico	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.senado.gov.co/index.php/el-senado/noticias/7841-senado-convocado-a-extraordinarias-para-el-rescate-economico-y-el-cne	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.senado.gov.co/index.php/el-senado/noticias/7842-plenaria-niega-archivo-del-rescate-economico-y-continua-su-tramite	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.senado.gov.co/index.php/el-senado/noticias/7844-votacion-del-rescate-economico-entra-en-la-recta-final-en-el-senado	HEAD	docs/verificacion/F0-fuentes-votaciones.md,docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.senado.gov.co/index.php/el-senado/noticias/7851-continua-la-votacion-del-rescate-economico-en-la-plenaria-del-senado	HEAD	docs/verificacion/F0-hechos-de-partida.md
+OK	200	https://www.senado.gov.co/index.php/transparencia/datos-abiertos	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://x.com/CamaraColombia	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+OK	200	https://x.com/SenadoGovCo	HEAD	docs/verificacion/F0-fuentes-votaciones.md
+# fin 2026-12-17T22:16:35-05:00

@@ -1,0 +1,9 @@
+# 2026-12-17T22:18:29-05:00 commit f1ec0c148899f1259bd74bd6d1454c88f21bf7dd + arbol de trabajo (dato-congresista.yml modificado sin commit)
+OK   accesibilidad.yml tipo=dict claves_faltantes=[] campos_body=3 ids_duplicados=False
+OK   bug.yml tipo=dict claves_faltantes=[] campos_body=4 ids_duplicados=False
+OK   config.yml tipo=dict
+OK   dato-congresista.yml tipo=dict claves_faltantes=[] campos_body=6 ids_duplicados=False
+OK   dato-desactualizado.yml tipo=dict claves_faltantes=[] campos_body=4 ids_duplicados=False
+OK   error-contenido.yml tipo=dict claves_faltantes=[] campos_body=7 ids_duplicados=False
+
+yaml 6.0.5; fallas: 0
