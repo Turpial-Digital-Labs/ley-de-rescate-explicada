@@ -1,0 +1,39 @@
+# Dependencias
+node_modules/
+.pnpm-store/
+.venv/
+__pycache__/
+*.pyc
+
+# Builds y cachés
+dist/
+build/
+.astro/
+.cache/
+.turbo/
+coverage/
+.lighthouseci/
+playwright-report/
+test-results/
+
+# Caché de ingesta (los PDF oficiales se descargan, no se versionan; se versiona su hash)
+pipeline/.cache/
+data/.raw/
+
+# Modelos locales y volúmenes de Docker
+docker/volumes/
+*.gguf
+
+# Secretos y configuración local
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/

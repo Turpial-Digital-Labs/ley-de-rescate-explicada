@@ -1,0 +1,62 @@
+name: Error de contenido
+description: Una explicación, ejemplo, cifra o perfil afectado no coincide con el texto oficial.
+title: "[Contenido] Art. "
+labels: ["contenido"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Gracias por ayudar a que la información sea exacta. Si llegó desde el botón "Reportar error" de una ficha, los primeros campos ya vienen llenos.
+  - type: input
+    id: articulo
+    attributes:
+      label: Artículo
+      description: Número del artículo (en la versión indicada abajo).
+      placeholder: "12"
+    validations:
+      required: true
+  - type: dropdown
+    id: version
+    attributes:
+      label: Versión del texto
+      options:
+        - Radicado
+        - Aprobado en primer debate
+        - Ponencia para segundo debate
+        - Aprobado en plenaria de Cámara
+        - Aprobado en plenaria de Senado
+        - Conciliado
+        - Ley sancionada
+        - No sé
+    validations:
+      required: true
+  - type: dropdown
+    id: capa
+    attributes:
+      label: Capa donde está el error
+      options:
+        - "1 — Frase e imagen"
+        - "2 — Explicación, ejemplo y a quién afecta"
+        - "3 — Detalle técnico"
+        - "4 — Texto oficial"
+        - Comparación entre versiones
+        - Otra
+    validations:
+      required: true
+  - type: textarea
+    id: dice
+    attributes:
+      label: ¿Qué dice el sitio?
+    validations:
+      required: true
+  - type: textarea
+    id: deberia
+    attributes:
+      label: ¿Qué debería decir y según qué parte del texto oficial?
+      description: Cite el párrafo o la página del documento oficial si puede.
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Enlace a la página del sitio
